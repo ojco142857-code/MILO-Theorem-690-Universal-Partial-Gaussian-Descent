@@ -1,0 +1,23 @@
+=== VERIFICACION FINAL EN LEAN 4.36.0 + MATHLIB (SERIE, -j 1) ===
+Fecha local (Honda, Tolima): 2026-12-07 18:10:08 (-05:00)
+Toolchain: leanprover/lean4:v4.36.0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Mathlib: rev fc4f59e577feb1a4956671bc04ac18aaaf8cd842 (caché local, sin descargas)
+
+--- Módulo 1: Teorema690DescensoParcial.lean (extracto exacto de la Sección 8.28) ---
+Comando: LEAN_NUM_THREADS=1 lean -j 1 Teorema690DescensoParcial.lean
+'CuadradosMagicos3x3.Nivel3.Seccion8_28.descenso_parcial_universal_rama_pos_c2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+EXIT_CODE: 0 (0 errores, 0 warnings, 0 sorry, 0 sorryAx, sin native_decide)
+
+--- Módulo 2: Teorema690DescensoParcialVerificado.lean (objetivo Lake con corolarios universales) ---
+Comando: LEAN_NUM_THREADS=1 lean -j 1 Teorema690DescensoParcialVerificado.lean
+'MILO.Teorema690.descenso_parcial_universal_rama_pos_c2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MILO.Teorema690.dualidad_gaussiana_y_factor_Gp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MILO.Teorema690.clasificacion_mod16_y_subcaso_A' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MILO.Teorema690.cota_estricta_degeneracion_y_obstruccion_D2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MILO.Teorema690.testigos_diofanticos_consistencia_690' depends on axioms: [propext]
+'MILO.Teorema690.teorema_690_maestro_descenso_parcial_c2' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT_CODE: 0 (0 errores, 0 warnings, 0 sorry, 0 sorryAx, sin native_decide)
+LEAN_ACTIVOS: 0

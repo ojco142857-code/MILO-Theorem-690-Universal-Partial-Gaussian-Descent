@@ -1,0 +1,170 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,url}
+\pdfpagewidth=\paperwidth
+\pdfpageheight=\paperheight
+\setlength{\textwidth}{163mm}
+\setlength{\oddsidemargin}{-1.9mm}
+\setlength{\topmargin}{-15mm}
+\setlength{\textheight}{247mm}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\abstractname}{Resumen}
+\renewcommand{\contentsname}{Índice}
+\renewcommand{\refname}{Referencias}
+
+\title{Demostración completa del Teorema \#690 de MILO:\\
+Descenso parcial universal en rama positiva de $c = 2$ para $G_{\mathrm{eff}} = D \cdot G'$}
+\author{Guillermo Antonio Rojas Avilés\\MILO, Honda, Tolima, Colombia\\\url{https://cuadradosmagicos3x3.com/}}
+\date{7 de diciembre de 2026}
+
+\begin{document}
+\maketitle
+
+\textbf{Enunciado completo (Teorema \#690 y extensión estructural).}
+Sean los enteros $D, G', F, C,$ $\tilde u, z, a_D, \gamma, n_D \in \mathbb{Z}$ tales que $D \ne 0$, $\gamma^2 = 1$, $\tilde u^2 + F^2 z^2 = D G'$, y supóngase que
+\[
+U_0 := \tilde u(\tilde u^2 - 3 F^2 z^2), \qquad
+V_0 := \gamma F z (3 \tilde u^2 - F^2 z^2) + 4 \gamma (D a_D + 2 F^3 z^2) z
+\]
+cumplen la ecuación de norma $U_0^2 + V_0^2 = C^2 (D n_D)$. Sean las coordenadas descendidas
+\[
+U_{1,D} := D (G')^2 - 8 F^2 G' z^2 - 4 F a_D z^2, \qquad
+V_{1,D} := 4 \gamma \tilde u z (F G' + a_D).
+\]
+Entonces rigen las siete afirmaciones del Teorema \#690 junto con la dualidad gaussiana por $G'$, el descenso de los encajes residuales $(K_A, \tilde L_A)$, la clasificación exacta $\bmod\, 16$, la cota estricta para $a_D \ge 0$, la degeneración $a_D = -F G'$ y la obstrucción universal $D \nmid n_D$ bajo $|3 F G' + 2 a_D| < D$.
+
+\section{Paso 1: Derivación algebraica de las rotaciones directas por $D$}
+De la hipótesis de norma $\tilde u^2 + F^2 z^2 = D G'$ despejamos $\tilde u^2 = D G' - F^2 z^2$. Además $\gamma^2 = 1$.
+
+\textbf{Primera rotación ($\tilde u U_0 - \gamma F z V_0 = D U_{1,D}$).}
+Expandiendo directamente con $\gamma^2 = 1$:
+\[
+\begin{aligned}
+\tilde u U_0 - \gamma F z V_0
+&= \tilde u^2(\tilde u^2 - 3 F^2 z^2) - \gamma^2\big(F^2 z^2 (3 \tilde u^2 - F^2 z^2) + 4 F z^2 (D a_D + 2 F^3 z^2)\big) \\
+&= \tilde u^4 - 6 \tilde u^2 F^2 z^2 + F^4 z^4 - 4 F D a_D z^2 - 8 F^4 z^4 \\
+&= (D G' - F^2 z^2)^2 - 6(D G' - F^2 z^2) F^2 z^2 - 7 F^4 z^4 - 4 F D a_D z^2 \\
+&= \big(D^2 (G')^2 - 2 D G' F^2 z^2 + F^4 z^4\big) - 6 D G' F^2 z^2 + 6 F^4 z^4 - 7 F^4 z^4 - 4 F D a_D z^2 \\
+&= D^2 (G')^2 - 8 D G' F^2 z^2 - 4 F D a_D z^2 = D \big(D (G')^2 - 8 F^2 G' z^2 - 4 F a_D z^2\big) = D U_{1,D}.
+\end{aligned}
+\]
+Nótese cómo el término independiente de $D$ suma $(1 + 6 - 7) F^4 z^4 = 0$, extrayendo exactamente el factor $D$.
+
+\textbf{Segunda rotación ($\tilde u V_0 + \gamma F z U_0 = D V_{1,D}$).}
+Agrupando por el factor común $\gamma \tilde u z$:
+\[
+\begin{aligned}
+\tilde u V_0 + \gamma F z U_0
+&= \gamma \tilde u z \Big(F(3 \tilde u^2 - F^2 z^2) + 4(D a_D + 2 F^3 z^2) + F(\tilde u^2 - 3 F^2 z^2)\Big) \\
+&= \gamma \tilde u z \Big(4 F \tilde u^2 - 4 F^3 z^2 + 4 D a_D + 8 F^3 z^2\Big) \\
+&= 4 \gamma \tilde u z \Big(F(\tilde u^2 + F^2 z^2) + D a_D\Big) = 4 \gamma \tilde u z (F D G' + D a_D) = D V_{1,D}.
+\end{aligned}
+\]
+En el anillo de enteros gaussianos $\mathbb{Z}[i]$, ambas igualdades equivalen a la única identidad compleja
+\[
+(\tilde u + i \gamma F z)(U_0 + i V_0) = D(U_{1, D} + i V_{1, D}).
+\]
+
+\section{Paso 2: Norma descendida, dualidad por $G'$ y descenso residual}
+\textbf{Ecuación de norma descendida ($U_{1,D}^2 + V_{1,D}^2 = G' C^2 n_D$).}
+Aplicando la identidad de Brahmagupta--Fibonacci $(a c - b d)^2 + (a d + b c)^2 = (a^2 + b^2)(c^2 + d^2)$:
+\[
+\begin{aligned}
+D^2 (U_{1, D}^2 + V_{1, D}^2)
+&= (D U_{1,D})^2 + (D V_{1,D})^2 = (\tilde u U_0 - \gamma F z V_0)^2 + (\tilde u V_0 + \gamma F z U_0)^2 \\
+&= (\tilde u^2 + \gamma^2 F^2 z^2)(U_0^2 + V_0^2) = (D G')\big(C^2 D n_D\big) = D^2 (G' C^2 n_D).
+\end{aligned}
+\]
+Como $D \ne 0$, resulta $D^2 \ne 0$, y al cancelar en el dominio íntegro $\mathbb{Z}$ se obtiene $U_{1,D}^2 + V_{1,D}^2 = G' C^2 n_D$.
+
+\textbf{Dualidad inversa por $G'$ (Motor 1).}
+Multiplicando las rotaciones directas por $(\tilde u, \gamma F z)$ con signo conjugado:
+\[
+\begin{aligned}
+D(\tilde u U_{1,D} + \gamma F z V_{1,D})
+&= \tilde u(\tilde u U_0 - \gamma F z V_0) + \gamma F z(\tilde u V_0 + \gamma F z U_0) = (\tilde u^2 + \gamma^2 F^2 z^2) U_0 = D G' U_0, \\
+D(\tilde u V_{1,D} - \gamma F z U_{1,D})
+&= \tilde u(\tilde u V_0 + \gamma F z U_0) - \gamma F z(\tilde u U_0 - \gamma F z V_0) = (\tilde u^2 + \gamma^2 F^2 z^2) V_0 = D G' V_0.
+\end{aligned}
+\]
+Cancelando $D \ne 0$ se concluye $(\tilde u - i \gamma F z)(U_{1,D} + i V_{1,D}) = G'(U_0 + i V_0)$, lo cual prueba en particular que $G' \mid (\tilde u U_{1,D} + \gamma F z V_{1,D})$ y $G' \mid (\tilde u V_{1,D} - \gamma F z U_{1,D})$.
+
+\textbf{Descenso de los encajes residuales $(K_A, \tilde L_A)$.}
+Si además $R^2 + I^2 = (C F)^2$ ($C \ne 0$) y las coordenadas residuales satisfacen $C^2 K_A = R U_0 + I V_0$ y $C^2 \tilde L_A = I U_0 - R V_0$, entonces:
+\[
+\begin{aligned}
+C^2(\tilde u K_A + \gamma F z \tilde L_A)
+&= R(\tilde u U_0 - \gamma F z V_0) + I(\tilde u V_0 + \gamma F z U_0) = D(R U_{1,D} + I V_{1,D}), \\
+C^2(\tilde u \tilde L_A - \gamma F z K_A)
+&= I(\tilde u U_0 - \gamma F z V_0) - R(\tilde u V_0 + \gamma F z U_0) = D(I U_{1,D} - R V_{1,D}),
+\end{aligned}
+\]
+con normas exactas $K_A^2 + \tilde L_A^2 = F^2 D n_D$ y $(R U_{1,D} + I V_{1,D})^2 + (I U_{1,D} - R V_{1,D})^2 = C^4 G' F^2 n_D$.
+
+\section{Paso 3: Factorización diofántica maestra y leyes modulares}
+\textbf{Factorización maestra ($C^2 n_D - D^2 (G')^3 = 8 z^2 (3 F G' + 2 a_D)(D a_D + 2 F^3 z^2)$).}
+Sustituyendo $\tilde u^2 = D G' - F^2 z^2$ y $\gamma^2 = 1$ en $U_0^2$ y $V_0^2$:
+\[
+\begin{aligned}
+U_0^2 &= \tilde u^2(\tilde u^2 - 3 F^2 z^2)^2 = (D G' - F^2 z^2)(D G' - 4 F^2 z^2)^2 \\
+      &= D^3 (G')^3 - 9 D^2 (G')^2 F^2 z^2 + 24 D G' F^4 z^4 - 16 F^6 z^6, \\
+V_0^2 &= z^2\big(F(3 D G' - 4 F^2 z^2) + 4(D a_D + 2 F^3 z^2)\big)^2 = z^2(3 F D G' + 4 F^3 z^2 + 4 D a_D)^2 \\
+      &= z^2\big(9 F^2 D^2 (G')^2 + 16 F^6 z^4 + 16 D^2 a_D^2 + 24 F^4 D G' z^2 + 24 F D^2 G' a_D + 32 F^3 D a_D z^2\big).
+\end{aligned}
+\]
+Al sumar $U_0^2 + V_0^2$ se anulan simultáneamente $-9 D^2 (G')^2 F^2 z^2$ con $+9 D^2 (G')^2 F^2 z^2$ y $-16 F^6 z^6$ con $+16 F^6 z^6$, resultando exactamente:
+\[
+\begin{aligned}
+D\big(C^2 n_D - D^2 (G')^3\big)
+&= U_0^2 + V_0^2 - D^3 (G')^3 \\
+&= D z^2 \big(48 F^4 G' z^2 + 16 D a_D^2 + 24 F D G' a_D + 32 F^3 a_D z^2\big) \\
+&= D \cdot 8 z^2 (3 F G' + 2 a_D)(D a_D + 2 F^3 z^2).
+\end{aligned}
+\]
+Cancelando $D \ne 0$ se obtiene la factorización maestra exacta.
+
+\textbf{Congruencia $\bmod\, 8$.} Si $C^2 \equiv D^2 \equiv G' \equiv 1 \pmod 8$, entonces $(G')^3 \equiv 1 \pmod 8$ y $D^2 (G')^3 \equiv 1 \pmod 8$. Como $C^2 n_D - D^2 (G')^3 \equiv 0 \pmod 8$, queda $n_D \equiv C^2 n_D \equiv 1 \pmod 8$.
+
+\textbf{Clasificación exacta $\bmod\, 16$ (Motor 2).} Si $C^2 \equiv D^2 \equiv (G')^3 \equiv 1 \pmod{16}$ y $F, G'$ son impares, entonces $n_D - 1 \equiv 8 P_3 \pmod{16}$, donde $P_3 = z^2 (3 F G' + 2 a_D)(D a_D + 2 F^3 z^2)$. Como $3 F G' + 2 a_D$ es impar, $P_3 \equiv z \cdot (D a_D) \pmod 2$. Por tanto:
+\begin{itemize}
+\item $P_3$ es par $\iff (2 \mid z \ \vee \ 2 \mid D a_D) \iff n_D \equiv 1 \pmod{16}$;
+\item $P_3$ es impar $\iff (z,\ D,\ a_D \text{ todos impares}) \iff n_D \equiv 9 \pmod{16}$.
+\end{itemize}
+Además, haciendo $G' = 1$ se recuperan literalmente las fórmulas del descenso total del Subcaso~A: $U_1 = D - 4 F z^2(2 F + a_D)$, $V_1 = 4 \gamma \tilde u z (F + a_D)$, $U_1^2 + V_1^2 = C^2 n_D$ y $C^2 n_D - D^2 = 8 z^2 (3 F + 2 a_D)(D a_D + 2 F^3 z^2)$.
+
+\section{Paso 4: Ley de transferencia, obstrucción $D \nmid n_D$, cota estricta y degeneración}
+\textbf{Congruencia $\bmod\, D$ y transferencia de divisores.} Reordenando la factorización maestra:
+\[
+C^2 n_D - 16 F^3 z^4 (3 F G' + 2 a_D) = D\Big(D (G')^3 + 8 z^2 a_D (3 F G' + 2 a_D)\Big) \in D \mathbb{Z}.
+\]
+Sea $d_0 \mid D$ con $\gcd(d_0, C^2) = 1$ y $\gcd(d_0, 16 F^3 z^4) = 1$. Entonces $d_0 \mid \big(C^2 n_D - 16 F^3 z^4 (3 F G' + 2 a_D)\big)$:
+\begin{itemize}
+\item Si $d_0 \mid n_D$, entonces $d_0 \mid C^2 n_D$, luego $d_0 \mid 16 F^3 z^4 (3 F G' + 2 a_D)$, y por coprimalidad $d_0 \mid (3 F G' + 2 a_D)$.
+\item Recíprocamente, si $d_0 \mid (3 F G' + 2 a_D)$, entonces $d_0 \mid C^2 n_D$, y por coprimalidad $d_0 \mid n_D$.
+\end{itemize}
+
+\textbf{Obstrucción universal $D \nmid n_D$ (Motor 3).} Supóngase $F, G'$ impares, $\gcd(D, C^2) = \gcd(D, 16 F^3 z^4) = 1$ y $-D < 3 F G' + 2 a_D < D$. Si $D \mid n_D$, la ley de transferencia obliga a $D \mid (3 F G' + 2 a_D)$. Pero $3 F G' + 2 a_D$ es impar, luego distinto de $0$, de modo que existe $k \in \mathbb{Z} \setminus \{0\}$ con $3 F G' + 2 a_D = D k$; al ser $D > 0$ (pues $-D < D$) resulta $|D k| \ge D$, contradiciendo $-D < 3 F G' + 2 a_D < D$. Luego $D \nmid n_D$ (esto es, $D^2 \nmid N_*$).
+
+\textbf{Cota estricta y degeneración $a_D = -F G'$ (Motor 3).}
+Si $D > 0$, $G' > 0$, $F > 0$, $z \ne 0$ y $a_D \ge 0$, entonces $z^2 > 0$, $3 F G' + 2 a_D > 0$ y $D a_D + 2 F^3 z^2 > 0$, luego $8 z^2 (3 F G' + 2 a_D)(D a_D + 2 F^3 z^2) > 0$, lo que fuerza $C^2 n_D > D^2 (G')^3$.
+Por otro lado, si $a_D = -F G'$, sustituir directamente entrega $V_{1,D} = 4 \gamma \tilde u z (F G' - F G') = 0$, $U_{1,D} = D (G')^2 - 8 F^2 G' z^2 + 4 F^2 G' z^2 = G'(D G' - 4 F^2 z^2)$ y $C^2 n_D = G'(D G' - 4 F^2 z^2)^2$.
+
+\section{Paso 5: Comprobación numérica explícita y correspondencia formal}
+Los tres testigos siguientes, verificados en SymPy 1.14.0 y en Lean 4 (\texttt{testigos\_\allowbreak diofanticos\_\allowbreak consistencia\_690}), comprueban todas las ecuaciones exactas con $\gamma = 1$:
+\begin{enumerate}
+\item \textbf{Testigo A ($n_D \equiv 9 \pmod{16}$, $D \mid n_D$):} $D = 17$, $G' = 49$, $F = 7$, $C = 7$, $\tilde u = 28$, $z = 1$, $a_D = 21$, $n_D = 876\,265$. Se cumple $28^2 + 7^2 \cdot 1^2 = 833 = 17 \cdot 49$, $U_0 = 17\,836$, $V_0 = 20\,293$, $U_{1,D} = 21\,021$, $V_{1,D} = 40\,768$, $U_0^2 + V_0^2 = 49 \cdot 17 \cdot 876\,265 = 729\,928\,745$, $U_{1,D}^2 + V_{1,D}^2 = 49 \cdot 49 \cdot 876\,265 = 2\,103\,912\,265$, $C^2 n_D - D^2 (G')^3 = 8\,936\,424 = 8 \cdot 1^2 \cdot 1071 \cdot 1043$, y $17 \mid 876\,265 = 17 \cdot 51\,545 \iff 17 \mid 1071 = 17 \cdot 63$.
+\item \textbf{Testigo B ($n_D \equiv 1 \pmod{16}$, $D \mid n_D$):} $D = 17$, $G' = 81$, $F = 3$, $C = 9$, $\tilde u = 36$, $z = 3$, $a_D = 18$, $n_D = 2\,434\,689$. Se cumple $36^2 + 3^2 \cdot 3^2 = 1377 = 17 \cdot 81$, $U_0 = 37\,908$, $V_0 = 43\,767$, $U_{1,D} = 57\,105$, $V_{1,D} = 112\,752$, $C^2 n_D - D^2 (G')^3 = 43\,623\,360 = 8 \cdot 3^2 \cdot 765 \cdot 792$, y $17 \mid 2\,434\,689 = 17 \cdot 143\,217 \iff 17 \mid 765 = 17 \cdot 45$.
+\item \textbf{Testigo C ($n_D \equiv 1 \pmod 8$, $D \nmid n_D$):} $D = 5$, $G' = 17$, $F = 3$, $C = 7$, $\tilde u = 7$, $z = 2$, $a_D = 7$, $n_D = 29\,881$. Se cumple $7^2 + 3^2 \cdot 2^2 = 85 = 5 \cdot 17$, $U_0 = -413$, $V_0 = 2\,674$, $U_{1,D} = -3\,787$, $V_{1,D} = 3\,248$, $C^2 n_D - D^2 (G')^3 = 1\,341\,344 = 8 \cdot 2^2 \cdot 167 \cdot 251$, y $5 \nmid 29\,881 \iff 5 \nmid 167$.
+\end{enumerate}
+
+\textbf{Correspondencia exacta con los archivos Lean 4 del paquete:}
+\begin{itemize}
+\item \texttt{Teorema690DescensoParcial.lean}: extracto íntegro del Teorema \#690 (\texttt{descenso\_\allowbreak parcial\_\allowbreak universal\_\allowbreak rama\_\allowbreak pos\_c2}) tomado de \texttt{FORMAL\_N3/AuditoriaSeccion8\_28.lean}.
+\item \texttt{Teorema690DescensoParcialVerificado.lean}: objetivo Lake que certifica el Teorema \#690 junto con los Motores 1--4 y \texttt{teorema\_\allowbreak 690\_\allowbreak maestro\_\allowbreak descenso\_\allowbreak parcial\_c2}, compilado en Lean 4.36.0 + Mathlib con $0$ errores, $0$ advertencias, $0$ \texttt{sorry}, sin \texttt{native\_decide} y exclusivamente sobre \texttt{[propext, Classical.choice, Quot.sound]}.
+\item \texttt{verificacion\_lean\_registro.txt} y \texttt{VERIFICACION\_FINAL\_LEAN.txt}: salida literal del compilador y auditoría de \texttt{\#print axioms}.
+\end{itemize}
+
+\end{document}

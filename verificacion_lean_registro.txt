@@ -1,0 +1,15 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Mathlib v4.36.0, revisión fc4f59e577feb1a4956671bc04ac18aaaf8cd842.
+Comando: LEAN_NUM_THREADS=1 lean -j 1 Teorema690DescensoParcial.lean && LEAN_NUM_THREADS=1 lean -j 1 Teorema690DescensoParcialVerificado.lean (caché local existente).
+Salida: código 0, 0 errores, 0 warnings, 6 enunciados principales, 0 sorry, sin sorryAx, sin native_decide.
+Alcance: Teorema #690 exacto (`descenso_parcial_universal_rama_pos_c2`, Sección 8.28) + dualidad gaussiana y descenso residual por `G'` + clasificación exacta `mod 16` y especialización al Subcaso A + cota estricta `D^2 * G'^3 < C^2 * nD`, degeneración `aD = -F * G'` y obstrucción universal `D ∤ nD` + tres testigos diofánticos enteros exactos + teorema maestro unificado sobre `ℤ`.
+
+'CuadradosMagicos3x3.Nivel3.Seccion8_28.descenso_parcial_universal_rama_pos_c2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MILO.Teorema690.descenso_parcial_universal_rama_pos_c2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MILO.Teorema690.dualidad_gaussiana_y_factor_Gp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MILO.Teorema690.clasificacion_mod16_y_subcaso_A' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MILO.Teorema690.cota_estricta_degeneracion_y_obstruccion_D2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MILO.Teorema690.testigos_diofanticos_consistencia_690' depends on axioms: [propext]
+'MILO.Teorema690.teorema_690_maestro_descenso_parcial_c2' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,161 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,url}
+\pdfpagewidth=\paperwidth
+\pdfpageheight=\paperheight
+\setlength{\textwidth}{163mm}
+\setlength{\oddsidemargin}{-1.9mm}
+\setlength{\topmargin}{-15mm}
+\setlength{\textheight}{247mm}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\abstractname}{Resumen}
+\renewcommand{\contentsname}{Índice}
+\renewcommand{\refname}{Referencias}
+
+\title{Descenso gaussiano parcial universal en la rama positiva del régimen $c = 2$ para centros triprimos del cuadrado mágico de cuadrados $3\times 3$\\[4pt]
+\large Teorema \#690 del sistema MILO}
+\author{Guillermo Antonio Rojas Avilés\\MILO, Honda, Tolima, Colombia\\\url{https://cuadradosmagicos3x3.com/}}
+\date{7 de diciembre de 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+En el estudio diofántico del problema abierto de existencia de un cuadrado mágico primitivo $3\times 3$ formado por nueve cuadrados enteros positivos distintos, todo centro primitivo posee raíz $L = \sqrt{E}$ con al menos tres factores primos distintos congruentes con $1 \pmod 4$. En el nivel triprimo ($N_3$), dentro de la rama de dos parejas coprimas ($c = 2$) más allá del régimen $G^2 < P$, tanto el Subcaso~B del cruce $\{q, r\}$ ($G_{\mathrm{eff}} = G_q G_r$) como los tres sectores mixtos ($G_{\mathrm{eff}} > G$) conducen a una norma gaussiana factorizada $G_{\mathrm{eff}} = D \cdot G' = \tilde u^2 + F^2 z^2$ acoplada a una ecuación cúbica perturbada $U_0^2 + V_0^2 = C^2 (D n_D)$ con $U_0 + i V_0 = (\tilde u + i \gamma F z)^3 + 4 i \gamma (D a_D + 2 F^3 z^2) z$. En este trabajo demostramos incondicionalmente sobre $\mathbb{Z}$ el \textbf{Teorema \#690} del Índice Maestro de MILO (\texttt{descenso\_\allowbreak parcial\_\allowbreak universal\_\allowbreak rama\_\allowbreak pos\_c2}): mediante una rotación gaussiana exacta por $(\tilde u + i \gamma F z)$ se aniquilan simultáneamente los términos independientes de $D$ en ambas coordenadas, produciendo la norma descendida $U_{1,D}^2 + V_{1,D}^2 = G' C^2 n_D$, la dualidad inversa por $G'$, la factorización diofántica exacta $C^2 n_D - D^2 (G')^3 = 8 z^2 (3 F G' + 2 a_D)(D a_D + 2 F^3 z^2)$, las leyes universales $\bmod\, 8$ y $\bmod\, 16$, la ley de transferencia de divisores $d_0 \mid n_D \iff d_0 \mid (3 F G' + 2 a_D)$ y la obstrucción de doble divisibilidad $D \nmid n_D$ bajo $|3 F G' + 2 a_D| < D$. La prueba completa y sus corolarios cuentan con verificación formal íntegra en Lean 4.36.0 + Mathlib con cero \texttt{sorry} y únicamente axiomas estándar.
+\end{abstract}
+
+\textbf{Palabras clave.} Cuadrados mágicos de cuadrados, enteros gaussianos, descenso parcial de normas, congruencias modulares, verificación formal en Lean 4.
+
+\section{Introducción y ubicación en el Nivel $N_3$}
+El problema de determinar si existe una matriz mágica $3\times 3$ cuyas nueve entradas son cuadrados enteros positivos distintos sigue abierto. Las aproximaciones contemporáneas combinan curvas elípticas \cite{bremner}, aritmética en enteros gaussianos y anillos finitos \cite{cain}, construcciones en órdenes superiores \cite{rome} y geometría algebraica de la superficie asociada \cite{auel}. En el proyecto MILO quedaron previamente cerrados los centros primitivos con a lo sumo dos primos distintos (Niveles $N_1$ y $N_2$), así como las ramas $c = 4$, $c = 3$ y el régimen $c = 2$ con $G^2 < P$ dentro del nivel triprimo $N_3$ ($L = p^a q^b r^c$, $p, q, r \equiv 1 \pmod 4$).
+
+Para atacar el remanente de $c = 2$ —compuesto por el subcaso cruzado $\{q, r\}$ (Subcasos A, B y C) y por los tres sectores mixtos $G_{\mathrm{eff}} > G$— resulta decisivo disponer de un descenso algebraico que no exija descender por la totalidad de $G_{\mathrm{eff}}$, sino únicamente por un divisor admisible $D \mid G_{\mathrm{eff}}$ (por ejemplo $D = G_q, G' = G_r$ en el Subcaso~B, o $D \in \{G, G_q, G_r\}$ en los sectores mixtos $G_{\mathrm{eff}} = D \cdot G'$). El \textbf{Teorema \#690} del Índice Maestro de MILO establece exactamente este motor de descenso parcial universal en la rama positiva ($\sigma_d \sigma_D = +\gamma$).
+
+\textbf{Teorema (Teorema \#690 — Descenso parcial universal en rama positiva de $c = 2$).}
+\emph{Sean $D, G', F, C, \tilde u, z, a_D, \gamma, n_D \in \mathbb{Z}$ con $D \ne 0$, $\gamma^2 = 1$, $\tilde u^2 + F^2 z^2 = D G'$, y supóngase que las coordenadas cúbicas perturbadas}
+\[
+U_0 := \tilde u(\tilde u^2 - 3 F^2 z^2), \qquad
+V_0 := \gamma F z (3 \tilde u^2 - F^2 z^2) + 4 \gamma (D a_D + 2 F^3 z^2) z
+\]
+\emph{satisfacen la ecuación de norma $U_0^2 + V_0^2 = C^2 (D n_D)$. Definiendo las coordenadas descendidas}
+\[
+U_{1, D} := D (G')^2 - 8 F^2 G' z^2 - 4 F a_D z^2, \qquad
+V_{1, D} := 4 \gamma \tilde u z (F G' + a_D),
+\]
+\emph{se verifican incondicionalmente las siguientes propiedades:}
+\begin{enumerate}
+\item \emph{Rotación gaussiana directa e inversa:}
+\[
+(\tilde u + i \gamma F z)(U_0 + i V_0) = D(U_{1, D} + i V_{1, D}), \qquad
+(\tilde u - i \gamma F z)(U_{1, D} + i V_{1, D}) = G'(U_0 + i V_0).
+\]
+\item \emph{Ecuación de norma reducida y factorización diofántica maestra:}
+\[
+U_{1, D}^2 + V_{1, D}^2 = G' C^2 n_D, \qquad
+C^2 n_D - D^2 (G')^3 = 8 z^2 (3 F G' + 2 a_D)(D a_D + 2 F^3 z^2).
+\]
+\item \emph{Congruencias universales $\bmod\, 8$ y $\bmod\, 16$:} si $C^2 \equiv D^2 \equiv G' \equiv 1 \pmod 8$, entonces $n_D \equiv 1 \pmod 8$. Si además $C^2 \equiv D^2 \equiv (G')^3 \equiv 1 \pmod{16}$ y $F, G'$ son impares, entonces
+\[
+\begin{aligned}
+n_D \equiv 1 \pmod{16} &\iff (2 \mid z \ \vee \ 2 \mid D a_D), \\
+n_D \equiv 9 \pmod{16} &\iff (z,\ D,\ a_D \text{ todos impares}).
+\end{aligned}
+\]
+\item \emph{Congruencia $\bmod\, D$, transferencia de divisores y obstrucción $D^2 \nmid N_*$:} se cumple $D \mid \big(C^2 n_D - 16 F^3 z^4 (3 F G' + 2 a_D)\big)$. Por ello, para todo $d_0 \mid D$ coprimo con $C^2$ y con $16 F^3 z^4$, rige $d_0 \mid n_D \iff d_0 \mid (3 F G' + 2 a_D)$. En particular, si $F G'$ es impar, $\gcd(D, C^2) = \gcd(D, 16 F^3 z^4) = 1$ y $|3 F G' + 2 a_D| < D$, entonces $D \nmid n_D$.
+\item \emph{Cota estricta y degeneración $V_{1,D} = 0$:} si $D, G', F > 0$, $z \ne 0$ y $a_D \ge 0$, entonces $C^2 n_D > D^2 (G')^3$. Si $a_D = -F G'$, entonces $V_{1,D} = 0$, $U_{1,D} = G'(D G' - 4 F^2 z^2)$ y $C^2 n_D = G'(D G' - 4 F^2 z^2)^2$.
+\end{enumerate}
+
+\textbf{Delimitación honesta del alcance.} Este resultado proporciona un motor algebraico universal y exacto para la rama positiva del régimen $c = 2$ en todo divisor $D \mid G_{\mathrm{eff}}$. No cierra por sí solo el nivel $N_3$ (donde restan residuos asimétricos de $c = 2$ y ramas de $c = 1$) ni el problema general $9/9$ para $\omega(E) \ge 4$, ambos abiertos.
+
+\section{Mecanismo de aniquilación gaussiana en $\mathbb{Z}[i]$}
+La estructura profunda del Teorema \#690 se transparenta al interpretar $(U_0, V_0)$ como una perturbación imaginaria del cubo gaussiano $\alpha^3$ del elemento $\alpha := \tilde u + i \gamma F z \in \mathbb{Z}[i]$, cuya norma exacta es $N(\alpha) = \tilde u^2 + \gamma^2 F^2 z^2 = \tilde u^2 + F^2 z^2 = D G'$:
+\[
+\alpha^3 = \tilde u(\tilde u^2 - 3 F^2 z^2) + i \gamma F z (3 \tilde u^2 - F^2 z^2), \qquad
+U_0 + i V_0 = \alpha^3 + 4 i \gamma (D a_D + 2 F^3 z^2) z.
+\]
+Al multiplicar por $\alpha = \tilde u + i \gamma F z$, la cuarta potencia $\alpha^4 = (\alpha^2)^2$ se evalúa mediante $\alpha^2 = (D G' - 2 F^2 z^2) + 2 i \gamma \tilde u F z$:
+\[
+\operatorname{Re}(\alpha^4) = D^2 (G')^2 - 8 D G' F^2 z^2 + 8 F^4 z^4, \qquad
+\operatorname{Im}(\alpha^4) = 4 \gamma \tilde u F z D G' - 8 \gamma \tilde u F^3 z^3.
+\]
+Por su parte, el producto de $\alpha$ por la perturbación $4 i \gamma (D a_D + 2 F^3 z^2) z$ aporta:
+\[
+\alpha \cdot 4 i \gamma (D a_D + 2 F^3 z^2) z =
+\big(-4 F z^2 D a_D - 8 F^4 z^4\big) + i \big(4 \gamma \tilde u z D a_D + 8 \gamma \tilde u F^3 z^3\big).
+\]
+Al sumar ambos términos ocurre una \textbf{aniquilación exacta simultánea} en ambas componentes: el residuo $+8 F^4 z^4$ cancela a $-8 F^4 z^4$ en la parte real, y $-8 \gamma \tilde u F^3 z^3$ cancela a $+8 \gamma \tilde u F^3 z^3$ en la parte imaginaria. Queda así extraído limpiamente el factor común $D$:
+\[
+(\tilde u + i \gamma F z)(U_0 + i V_0) = D\Big(\big(D(G')^2 - 8 F^2 G' z^2 - 4 F a_D z^2\big) + i\big(4 \gamma \tilde u z (F G' + a_D)\big)\Big) = D(U_{1, D} + i V_{1, D}).
+\]
+Tomando normas en $\mathbb{Z}[i]$ se obtiene $D^2(U_{1,D}^2 + V_{1,D}^2) = N(\alpha)(U_0^2 + V_0^2) = (D G')(C^2 D n_D) = D^2 (G' C^2 n_D)$, y como $D \ne 0$ en $\mathbb{Z}$, cancelar $D^2$ produce $U_{1,D}^2 + V_{1,D}^2 = G' C^2 n_D$. Análogamente, multiplicando la identidad directa por $\overline{\alpha} = \tilde u - i \gamma F z$ y usando $\overline{\alpha}\alpha = D G'$ se obtiene, tras cancelar $D$, la relación dual $\overline{\alpha}(U_{1,D} + i V_{1,D}) = G'(U_0 + i V_0)$, que a su vez garantiza $G' \mid (\tilde u U_{1,D} + \gamma F z V_{1,D})$ y $G' \mid (\tilde u V_{1,D} - \gamma F z U_{1,D})$.
+
+\section{Factorización maestra, leyes modulares y transferencia}
+Sustituyendo $\tilde u^2 = D G' - F^2 z^2$ y $\gamma^2 = 1$ en $U_0^2 + V_0^2 = C^2 D n_D$, resulta:
+\[
+U_0^2 = (D G' - F^2 z^2)(D G' - 4 F^2 z^2)^2, \qquad
+V_0^2 = z^2(3 F D G' + 4 F^3 z^2 + 4 D a_D)^2.
+\]
+Al restar $D^3 (G')^3$, todos los términos sin factor $D$ se cancelan exactamente:
+\[
+U_0^2 + V_0^2 - D^3 (G')^3 = D \cdot 8 z^2 (3 F G' + 2 a_D)(D a_D + 2 F^3 z^2).
+\]
+Cancelando $D \ne 0$ se obtiene la identidad diofántica maestra:
+\[
+C^2 n_D - D^2 (G')^3 = 8 z^2 (3 F G' + 2 a_D)(D a_D + 2 F^3 z^2).
+\]
+Sus consecuencias inmediatas unifican la aritmética de la rama positiva:
+\begin{itemize}
+\item \textbf{Residuo $\bmod\, 8$:} el miembro derecho es múltiplo de $8$, por lo que $C^2 \equiv D^2 \equiv G' \equiv 1 \pmod 8$ fuerza $n_D \equiv 1 \pmod 8$.
+\item \textbf{Dicotomía exacta $\bmod\, 16$:} cuando $C^2 \equiv D^2 \equiv (G')^3 \equiv 1 \pmod{16}$ (automático si $C, D, G'$ son cuadrados impares) y $F, G'$ son impares, el factor $3 F G' + 2 a_D$ es siempre impar y el miembro derecho es divisible por $16$ si y solo si $z$ es par o $D a_D$ es par; de lo contrario deja resto $8 \pmod{16}$, forzando $n_D \equiv 9 \pmod{16}$.
+\item \textbf{Transferencia de divisores $\bmod\, D$:} agrupando los múltiplos de $D$ resulta
+\[
+C^2 n_D - 16 F^3 z^4 (3 F G' + 2 a_D) = D\big(D (G')^3 + 8 z^2 a_D (3 F G' + 2 a_D)\big) \in D\mathbb{Z}.
+\]
+Para todo $d_0 \mid D$ coprimo con $C^2$ y con $16 F^3 z^4$, el lema de Euclides da la equivalencia exacta $d_0 \mid n_D \iff d_0 \mid (3 F G' + 2 a_D)$. Cuando $F G'$ es impar, $3 F G' + 2 a_D$ es impar (luego no nulo), por lo que la condición $|3 F G' + 2 a_D| < D$ excluye incondicionalmente $D \mid n_D$ (generalizando la obstrucción $G^2 \nmid N_*$ del Subcaso~A).
+\item \textbf{Aplicaciones en $N_3$:} al fijar $G' = 1, D = G, a_D = h, n_D = n_*$ se recupera íntegro el descenso del Subcaso~A; al tomar $D = G_q, G' = G_r$ se obtiene el descenso parcial del Subcaso~B; y en los sectores mixtos $G_{\mathrm{eff}} > G$ se aplica a cualquier divisor $D \in \{G, G_q, G_r\}$.
+\end{itemize}
+
+\section{Testigos diofánticos exactos y verificación formal en Lean 4}
+Para constatar que las hipótesis del teorema son no vacías en cada régimen aritmético, el paquete certifica en Lean 4 y en SymPy 1.14.0 tres testigos enteros explícitos (con $\gamma = 1$):
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\hline
+Testigo & $D$ & $G'$ & $F$ & $C$ & $\tilde u$ & $z$ & $a_D$ & $n_D$ & $n_D \bmod 16$ & $D \mid n_D$ y $D \mid (3FG'+2a_D)$ \\
+\hline
+A & $17$ & $49$ & $7$ & $7$ & $28$ & $1$ & $21$ & $876\,265$   & $9$ & Sí ($17 \mid 1071$) \\
+B & $17$ & $81$ & $3$ & $9$ & $36$ & $3$ & $18$ & $2\,434\,689$ & $1$ & Sí ($17 \mid 765$) \\
+C & $5$  & $17$ & $3$ & $7$ & $7$  & $2$ & $7$  & $29\,881$    & $9^\dagger$ & No ($5 \nmid 167$) \\
+\hline
+\end{tabular}
+\end{center}
+\noindent{\footnotesize $^\dagger$En el Testigo~C, $D = 5 \implies D^2 = 25 \equiv 9 \pmod{16}$, ilustrando por qué la ley $\bmod\, 16$ requiere $D^2 \equiv 1 \pmod{16}$ mientras $n_D \equiv 1 \pmod 8$ rige siempre.}
+
+El paquete formal en Lean 4.36.0 + Mathlib contiene el extracto exacto del Teorema \#690 (\texttt{Teorema690\allowbreak DescensoParcial.lean}) y el objetivo Lake ampliado (\texttt{Teorema690\allowbreak DescensoParcial\allowbreak Verificado.lean}), ambos compilados en serie (\texttt{-j 1}) con código de salida $0$, $0$ errores, $0$ advertencias, $0$ \texttt{sorry}, $0$ \texttt{sorryAx} y sin \texttt{native\_decide}:
+
+\begin{center}\small
+\begin{tabular}{@{}p{50mm}p{58mm}p{44mm}@{}}
+\hline
+\textbf{Teorema en Lean 4} & \textbf{Contenido certificado} & \textbf{Axiomas (\texttt{\#print axioms})} \\
+\hline
+\texttt{descenso\_parcial\_universal\_}\\\texttt{rama\_pos\_c2} & Teorema \#690 exacto: rotaciones, norma $G'C^2n_D$, factorización maestra, $\bmod\, 8$, $\bmod\, D$ y transferencia & \texttt{[propext, Classical.choice, Quot.sound]} \\
+\texttt{dualidad\_gaussiana\_}\\\texttt{y\_factor\_Gp} & Motor 1: producto en $\mathbb{Z}[i]$, inversión por $G'$ y descenso de encajes residuales $(K_A, \tilde L_A)$ & \texttt{[propext, Classical.choice, Quot.sound]} \\
+\texttt{clasificacion\_mod16\_}\\\texttt{y\_subcaso\_A} & Motor 2: dicotomía exacta $n_D \equiv 1, 9 \pmod{16}$ y especialización al Subcaso~A ($G' = 1$) & \texttt{[propext, Classical.choice, Quot.sound]} \\
+\texttt{cota\_estricta\_degeneracion\_}\\\texttt{y\_obstruccion\_D2} & Motor 3: $C^2 n_D > D^2 (G')^3$, degeneración $a_D = -F G'$ y obstrucción $D \nmid n_D$ & \texttt{[propext, Classical.choice, Quot.sound]} \\
+\texttt{testigos\_diofanticos\_}\\\texttt{consistencia\_690} & Motor 4: certificación constructiva de los testigos enteros A, B y C & \texttt{[propext]} \\
+\texttt{teorema\_690\_maestro\_}\\\texttt{descenso\_parcial\_c2} & Teorema Maestro unificado del Logro \#690 sobre $\mathbb{Z}$ & \texttt{[propext, Classical.choice, Quot.sound]} \\
+\hline
+\end{tabular}
+\end{center}
+
+\begin{thebibliography}{9}
+\bibitem{bremner} A. Bremner, \emph{On squares of squares}, Acta Arithmetica 88 (1999), 289--297. \url{https://matwbn.icm.edu.pl/ksiazki/aa/aa88/aa8837.pdf}.
+\bibitem{cain} O. Cain, \emph{Gaussian Integers, Rings, Finite Fields, and the Magic Square of Squares}, arXiv:1908.03236 (2019). \url{https://arxiv.org/abs/1908.03236}.
+\bibitem{rome} N. Rome y S. Yamagishi, \emph{On the existence of magic squares of powers}, Research in Number Theory 11, 91 (2025). \url{https://doi.org/10.1007/s40993-025-00671-5}.
+\bibitem{auel} A. Auel y B. Singer, \emph{The algebraic geometry of 3-by-3 magic squares of squares}, arXiv:2609.09351 (2026). \url{https://arxiv.org/abs/2609.09351}.
+\end{thebibliography}
+
+\end{document}
